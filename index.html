@@ -37,49 +37,303 @@
       transition: font-size 0.2s ease;
     }
     @keyframes micPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.55); }
-      50% { box-shadow: 0 0 0 20px rgba(20, 184, 166, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
     }
     .mic-active {
       animation: micPulse 1.6s infinite;
     }
     .word-hidden {
       color: transparent !important;
-      background: rgba(20, 184, 166, 0.14);
-      border-bottom: 2px dashed rgba(20, 184, 166, 0.5);
+      background: rgba(16, 185, 129, 0.14);
+      border-bottom: 2px dashed rgba(212, 175, 55, 0.65);
       border-radius: 8px;
       user-select: none;
     }
-    /* Authentic Tarteel Cream Mushaf Paper Theme */
+    /* Authentic Madinah Mushaf Cream Paper Theme */
     .mushaf-parchment {
-      background: linear-gradient(180deg, #fbf7ee 0%, #f5eedc 100%) !important;
-      color: #1c1917 !important;
-      border-color: #d6c7a9 !important;
+      background: linear-gradient(180deg, #fcf8ee 0%, #f5ebd4 100%) !important;
+      color: #1a2e22 !important;
+      border-color: #cbb582 !important;
     }
     .mushaf-parchment .surah-heading {
-      color: #0f766e !important;
+      color: #065f46 !important;
     }
     .mushaf-parchment .bismillah-text {
-      color: #292524 !important;
+      color: #14532d !important;
     }
     .mushaf-parchment .verse-word-default {
-      color: #1c1917 !important;
+      color: #1a2e22 !important;
     }
   </style>
 </head>
-<body class="bg-[#071112] text-teal-50 min-h-screen flex flex-col selection:bg-teal-500/30">
+<body class="bg-[#06140e] text-emerald-50 min-h-screen flex flex-col selection:bg-emerald-500/30">
 
   <!-- Toast Notification -->
   <div id="toast-box" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Navigation Bar (Tarteel Teal & Gold Palette) -->
-  <header class="sticky top-0 z-40 bg-[#091718]/90 backdrop-blur-md border-b border-teal-900/50">
+  <!-- Top Navigation Bar (Islamic Emerald Green & Warm Gold Palette) -->
+  <header class="sticky top-0 z-40 bg-[#081b13]/95 backdrop-blur-md border-b border-emerald-900/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- Brand -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-400 via-teal-600 to-emerald-800 flex items-center justify-center text-white shadow-lg shadow-teal-600/25 border border-teal-300/30">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-700 to-amber-600 flex items-center justify-center text-amber-100 shadow-lg shadow-emerald-700/25 border border-amber-400/35">
           <i data-lucide="book-open-check" class="w-5 h-5"></i>
         </div>
+        <div>
+          <h1 class="font-black text-base sm:text-lg text-white tracking-tight flex items-center gap-1.5">
+            <span>ترتيل</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-extrabold border border-amber-400/35">Tarteel AI</span>
+          </h1>
+          <p class="text-[11px] text-emerald-300/75">متابعة التلاوة بالذكاء الاصطناعي • اكتشاف الأخطاء • الحفظ والمراجعة</p>
+        </div>
+      </div>
+
+      <!-- Streak, Daily Goal & Settings -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Daily Goal Progress Pill -->
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c261b] border border-emerald-800/60 text-xs font-bold text-emerald-200">
+          <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
+          <span>الهدف اليومي: <span id="daily-ayat-count" class="text-amber-300">0</span> / <span id="daily-goal-target">10</span> آيات</span>
+        </div>
+
+        <!-- Streak Pill -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
+          <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
+          <span><span id="streak-days-count">1</span> يوم</span>
+        </div>
+
+        <!-- Parchment Paper / Dark Mushaf Toggle -->
+        <button onclick="toggleMushafPaperTheme()" id="btn-paper-theme" class="p-2 rounded-xl bg-[#0c261b] hover:bg-emerald-900/60 border border-emerald-800/60 text-amber-300 transition" title="تبديل خلفية المصحف (ورقي كريمي / أخضر داكن)">
+          <i data-lucide="scroll-text" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Account / Sign In with Google & Email Button -->
+        <button onclick="openAuthModal()" id="btn-header-auth" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs font-bold text-emerald-200 transition">
+          <img id="header-user-avatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover" />
+          <i id="header-user-icon" data-lucide="user-circle" class="w-4 h-4 text-amber-300"></i>
+          <span id="header-user-label" class="max-w-[90px] truncate">تسجيل الدخول</span>
+        </button>
+
+        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0c261b] hover:bg-emerald-900/60 border border-emerald-800/60 text-xs font-bold text-emerald-200 transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden sm:inline">الإعدادات</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left/Main Column: Interactive Mushaf & Recitation Engine (8 cols) -->
+    <section class="lg:col-span-8 flex flex-col gap-4">
+      <!-- Surah & Tarteel Mode Controls -->
+      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+          <label class="text-xs font-bold text-emerald-300 shrink-0">السورة:</label>
+          <select id="surah-select" onchange="loadSurah(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs sm:text-sm font-bold text-white outline-none focus:border-amber-400">
+            <!-- Populated from Quran API -->
+          </select>
+        </div>
+
+        <!-- Font Size + Memorization Mode + Reset -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Font Scale Buttons -->
+          <div class="flex items-center bg-[#06140e] border border-emerald-800/70 rounded-xl overflow-hidden">
+            <button onclick="changeQuranFontSize(-2)" class="px-2.5 py-2 text-xs font-black text-emerald-300 hover:bg-emerald-950" title="تصغير الخط">أ-</button>
+            <button onclick="changeQuranFontSize(2)" class="px-2.5 py-2 text-xs font-black text-emerald-300 hover:bg-emerald-950 border-r border-emerald-900/70" title="تكبير الخط">أ+</button>
+          </div>
+
+          <!-- Memorization Mode Toggle (Hide/Show Verses) -->
+          <button id="btn-memorize-mode" onclick="toggleMemorizeMode()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-xs font-bold text-emerald-200 transition">
+            <i id="eye-icon" data-lucide="eye-off" class="w-4 h-4 text-amber-400"></i>
+            <span id="memorize-btn-text">اختبار الحفظ (إخفاء)</span>
+          </button>
+
+          <button onclick="resetRecitationProgress()" class="p-2 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-300 transition" title="إعادة التلاوة من البداية">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mushaf Display Card -->
+      <div id="mushaf-card" class="relative rounded-3xl bg-gradient-to-b from-[#0d271c] via-[#091d14] to-[#06150e] border border-emerald-800/60 p-5 sm:p-8 shadow-2xl flex-1 flex flex-col justify-between min-h-[440px] transition-colors duration-300">
+        <!-- Surah Ornament Header -->
+        <div class="text-center pb-5 mb-5 border-b border-amber-500/20 space-y-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
+            <span id="surah-meta-badge">مكية • 7 آيات</span>
+          </div>
+          <h2 id="surah-title-display" class="surah-heading text-2xl sm:text-3xl font-black text-amber-300">سُورَةُ الْفَاتِحَةِ</h2>
+          <p id="bismillah-banner" class="bismillah-text quran-text text-xl sm:text-2xl text-emerald-100/90 pt-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        </div>
+
+        <!-- Interactive Verses Container -->
+        <div id="mushaf-verses-container" style="font-size: 28px;" class="quran-text text-right text-white space-y-4 leading-loose select-none">
+          <!-- Words & Verses injected dynamically -->
+        </div>
+
+        <!-- Live Speech Recognition Feedback Bar (Tarteel Floating Mic Dock) -->
+        <div class="mt-8 pt-4 border-t border-emerald-800/40 space-y-3">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#06140e]/95 p-3.5 rounded-2xl border border-emerald-900/70">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <button id="btn-mic-toggle" onclick="toggleRecitationMic()" class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-800 hover:from-emerald-400 hover:to-emerald-700 text-amber-100 border border-amber-400/30 flex items-center justify-center shadow-lg transition shrink-0">
+                <i id="mic-icon" data-lucide="mic" class="w-6 h-6"></i>
+              </button>
+              <div class="min-w-0 flex-1">
+                <div id="mic-status-title" class="text-xs sm:text-sm font-extrabold text-white">اضغط على الميكروفون وابدأ التلاوة</div>
+                <div id="live-transcript-box" class="text-xs text-emerald-300/80 truncate mt-0.5">
+                  سيتتبع ترتيل AI صوتك كلمة بكلمة ويكتشف الأخطاء تلقائياً...
+                </div>
+              </div>
+            </div>
+
+            <!-- Accuracy Score Pill & Word Hint -->
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700/50 text-xs font-bold text-emerald-300">
+                الدقة: <span id="accuracy-pct" class="text-amber-300">100%</span>
+              </span>
+              <button onclick="revealNextHintWord()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold transition" title="كشف الكلمة التالية إذا نسيتها">
+                💡 تلميح
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Tarteel Analytics, Mistake Log, Audio Loop & AI Coach (4 cols) -->
+    <aside class="lg:col-span-4 flex flex-col gap-4">
+      <!-- Selected Ayah Audio + Loop + AI Action Buttons -->
+      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
+            <i data-lucide="headphones" class="w-4 h-4 text-amber-400"></i>
+            <span>الآية المختارة والتكرار</span>
+          </h3>
+          <span id="selected-ayah-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
+        <!-- Audio Reciter Player + Repeat Loop + Download + AI Action Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="playAyahRecitation()" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition border border-amber-400/20">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>استماع للآية</span>
+          </button>
+          <button id="btn-loop-ayah" onclick="toggleLoopAyah()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="repeat" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="loop-btn-text">تكرار: متوقف</span>
+          </button>
+          <button onclick="downloadSelectedAyahAudio()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>تنزيل الآية</span>
+          </button>
+          <button onclick="downloadFullSurahAudio()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>تنزيل السورة</span>
+          </button>
+          <button onclick="downloadRegionalPrepFile()" class="col-span-2 py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>تنزيل ملخص ومراجعة الجهوي</span>
+          </button>
+          <button onclick="installWebApp()" class="col-span-2 py-2 px-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>تنزيل الموقع كتطبيق</span>
+          </button>
+          <button onclick="askAiAboutSelectedAyah('tafsir')" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>التفسير الميسر</span>
+          </button>
+          <button onclick="askAiAboutSelectedAyah('tajweed')" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="mic-vocal" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>أحكام التجويد</span>
+          </button>
+        </div>
+        <audio id="ayah-audio-player" class="hidden"></audio>
+      </div>
+
+      <!-- Mistake Detection & Session Log (Tarteel Mistake Tracker) -->
+      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 space-y-2.5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-xs sm:text-sm text-white flex items-center gap-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
+            <span>سجل التنبيهات والأخطاء (<span id="mistakes-badge-count">0</span>)</span>
+          </h3>
+          <button onclick="clearMistakeLog()" class="text-[11px] text-emerald-400 hover:underline">مسح</button>
+        </div>
+        <div id="mistake-log-list" class="max-h-28 overflow-y-auto space-y-1.5 text-xs">
+          <div class="text-emerald-300/60 text-[11px]">لا توجد أخطاء مسجلة في هذه الجلسة — تلاوتك ممتازة!</div>
+        </div>
+      </div>
+
+      <!-- AI Tutor Response & Custom Question Box -->
+      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 flex-1 flex flex-col justify-between gap-3 shadow-xl min-h-[250px]">
+        <div id="ai-tutor-output" class="flex-1 overflow-y-auto max-h-[280px] space-y-2.5 text-xs sm:text-sm text-emerald-100/90 leading-relaxed bg-[#06140e] p-3.5 rounded-xl border border-emerald-900/50">
+          <div class="font-bold text-amber-300 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>مرشد ترتيل الذكي:</span>
+          </div>
+          <p class="text-emerald-200/80 text-xs leading-relaxed">
+            حدد أي آية في المصحف واضغط على <strong>"التفسير الميسر"</strong> أو <strong>"أحكام التجويد"</strong>، أو اكتب سؤالك هنا.
+          </p>
+        </div>
+
+        <form onsubmit="submitCustomQuranQuestion(event)" class="flex items-center gap-2">
+          <input
+            type="text"
+            id="ai-question-input"
+            placeholder="اسأل عن معنى آية أو حكم تجويد..."
+            class="flex-1 px-3 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs text-white placeholder-emerald-400/50 outline-none focus:border-amber-400"
+          />
+          <button type="submit" class="p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 hover:opacity-95 text-amber-100 border border-amber-400/25 shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- API & Daily Goal Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#0a1f16] border border-emerald-800/70 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+        <h3 class="font-bold text-base text-white">إعدادات ترتيل AI والهدف اليومي</h3>
+        <button onclick="closeSettingsModal()" class="text-emerald-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-emerald-300 mb-1">الهدف اليومي من الآيات</label>
+          <input type="number" id="goal-target-input" min="1" max="300" value="10" class="w-full px-3.5 py-2 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-bold text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-emerald-300 mb-1">مفتاح Google Gemini أو OpenRouter (للتفسير والتجويد)</label>
+          <input type="password" id="api-key-input" dir="ltr" placeholder="AIzaSy... أو sk-or-v1-..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-mono text-white outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-emerald-300 mb-1">القارئ المفضل للاستماع</label>
+          <select id="reciter-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-bold text-white outline-none">
+            <option value="ar.alafasy">مشاري راشد العفاسي</option>
+            <option value="ar.husary">محمود خليل الحصري (المعلم)</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 text-amber-100 border border-amber-400/25 font-bold text-sm">
+        حفظ الإعدادات
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase Auth Modal (Google & Email/Password) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#0a1f16] border border-emerald-800/70 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+        <h3 id="auth-modal-title" class="font-bold text-base text-white">تسجيل الدخول إلى ترتيل AI</h3>
+        <button onclick="closeAuthModal()" class="text-emerald-300 hover:text-white">✕</button>
+      </div>
         <div>
           <h1 class="font-black text-base sm:text-lg text-white tracking-tight flex items-center gap-1.5">
             <span>ترتيل</span>
@@ -361,17 +615,17 @@
           <div class="flex-grow border-t border-teal-900/70"></div>
         </div>
 
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#071112] border border-teal-900/70 text-xs font-bold">
-          <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-1.5 rounded-lg bg-teal-600 text-white transition">تسجيل الدخول</button>
-          <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-1.5 rounded-lg text-teal-300 transition">إنشاء حساب</button>
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#06140e] border border-emerald-900/70 text-xs font-bold">
+          <button type="button" id="tab-login-btn" onclick="switchAuthTab('login')" class="py-1.5 rounded-lg bg-emerald-700 text-white transition">تسجيل الدخول</button>
+          <button type="button" id="tab-register-btn" onclick="switchAuthTab('register')" class="py-1.5 rounded-lg text-emerald-300 transition">إنشاء حساب</button>
         </div>
 
         <form onsubmit="submitEmailAuthTarteel(event)" class="space-y-3">
-          <input type="text" id="auth-name-input" placeholder="الاسم الكامل" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-[#071112] border border-teal-800/70 text-xs sm:text-sm text-white outline-none focus:border-teal-400" />
-          <input type="email" id="auth-email-input" dir="ltr" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl bg-[#071112] border border-teal-800/70 text-xs sm:text-sm text-white outline-none focus:border-teal-400" />
-          <input type="password" id="auth-pass-input" dir="ltr" required minlength="6" placeholder="Password (6+ characters)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#071112] border border-teal-800/70 text-xs sm:text-sm text-white outline-none focus:border-teal-400" />
+          <input type="text" id="auth-name-input" placeholder="الاسم الكامل" class="hidden w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs sm:text-sm text-white outline-none focus:border-amber-400" />
+          <input type="email" id="auth-email-input" dir="ltr" required placeholder="Email address" class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs sm:text-sm text-white outline-none focus:border-amber-400" />
+          <input type="password" id="auth-pass-input" dir="ltr" required minlength="6" placeholder="Password (6+ characters)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs sm:text-sm text-white outline-none focus:border-amber-400" />
           <p id="auth-error-box" class="hidden text-xs text-rose-400 font-semibold"></p>
-          <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-700 text-white font-bold text-sm">
+          <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 text-amber-100 border border-amber-400/25 font-bold text-sm">
             دخول بالبريد الإلكتروني
           </button>
         </form>
@@ -381,626 +635,124 @@
 
   <script>
     // ========================================================================
-    // FIREBASE INITIALIZATION (PROJECT: tartil-ai-29798)
+    // SHARED STATE, TOAST HELPER & AUDIO/AI INITIALIZATION
     // ========================================================================
-    const firebaseConfig = {
-      apiKey: "AIzaSyCtqAFq7MtrTX9K7G8nDQltDlrTsX7W_7o",
-      authDomain: "tartil-ai-29798.firebaseapp.com",
-      projectId: "tartil-ai-29798",
-      storageBucket: "tartil-ai-29798.firebasestorage.app",
-      messagingSenderId: "633720309212",
-      appId: "1:633720309212:web:67e020ca2313380eb7fb19",
-      measurementId: "G-DZ9RJ1GERF"
-    };
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    let currentUser = null;
-    let authMode = 'login';
-
-    auth.onAuthStateChanged(async (user) => {
-      currentUser = user;
-      const label = document.getElementById('header-user-label');
-      const avatar = document.getElementById('header-user-avatar');
-      const icon = document.getElementById('header-user-icon');
-
-      if (user) {
-        const displayName = user.displayName || user.email?.split('@')[0] || 'قارئ القرآن';
-        label.textContent = displayName;
-        if (user.photoURL) {
-          avatar.src = user.photoURL;
-          avatar.classList.remove('hidden');
-          icon.classList.add('hidden');
-        } else {
-          avatar.classList.add('hidden');
-          icon.classList.remove('hidden');
-        }
-        // Load user's saved progress from Firestore
-        try {
-          const snap = await db.collection('tarteel_users').doc(user.uid).get();
-          if (snap.exists) {
-            const data = snap.data();
-            if (typeof data.dailyAyat === 'number') {
-              dailyAyat = data.dailyAyat;
-              document.getElementById('daily-ayat-count').textContent = dailyAyat;
-            }
-            if (typeof data.dailyGoalTarget === 'number') {
-              dailyGoalTarget = data.dailyGoalTarget;
-              document.getElementById('daily-goal-target').textContent = dailyGoalTarget;
-            }
-          }
-        } catch (e) {
-          console.warn('Firestore sync notice:', e);
-        }
-      } else {
-        label.textContent = 'تسجيل الدخول';
-        avatar.classList.add('hidden');
-        icon.classList.remove('hidden');
-      }
-      updateAuthModalState();
-      lucide.createIcons();
-    });
-
-    function syncProgressToCloud() {
-      if (!currentUser) return;
-      db.collection('tarteel_users').doc(currentUser.uid).set(
-        {
-          dailyAyat,
-          dailyGoalTarget,
-          updatedAt: Date.now()
-        },
-        { merge: true }
-      ).catch(() => {});
-    }
-
-    function openAuthModal() {
-      document.getElementById('auth-error-box').classList.add('hidden');
-      updateAuthModalState();
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeAuthModal() {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function updateAuthModalState() {
-      const loggedInView = document.getElementById('auth-logged-in-view');
-      const loggedOutView = document.getElementById('auth-logged-out-view');
-      const title = document.getElementById('auth-modal-title');
-      if (currentUser) {
-        title.textContent = 'حسابك في ترتيل AI';
-        loggedInView.classList.remove('hidden');
-        loggedOutView.classList.add('hidden');
-        const name = currentUser.displayName || currentUser.email?.split('@')[0] || 'قارئ القرآن';
-        document.getElementById('profile-modal-name').textContent = name;
-        document.getElementById('profile-modal-email').textContent = currentUser.email || '';
-        const pAvatar = document.getElementById('profile-modal-avatar');
-        const pInit = document.getElementById('profile-modal-initial');
-        if (currentUser.photoURL) {
-          pAvatar.src = currentUser.photoURL;
-          pAvatar.classList.remove('hidden');
-          pInit.classList.add('hidden');
-        } else {
-          pInit.textContent = name[0];
-          pInit.classList.remove('hidden');
-          pAvatar.classList.add('hidden');
-        }
-      } else {
-        title.textContent = 'تسجيل الدخول إلى ترتيل AI';
-        loggedInView.classList.add('hidden');
-        loggedOutView.classList.remove('hidden');
-      }
-    }
-
-    function switchAuthTab(mode) {
-      authMode = mode;
-      const loginBtn = document.getElementById('tab-login-btn');
-      const regBtn = document.getElementById('tab-register-btn');
-      const nameInput = document.getElementById('auth-name-input');
-      const submitBtn = document.getElementById('auth-submit-btn');
-      document.getElementById('auth-error-box').classList.add('hidden');
-
-      if (mode === 'register') {
-        regBtn.className = 'py-1.5 rounded-lg bg-teal-600 text-white transition';
-        loginBtn.className = 'py-1.5 rounded-lg text-teal-300 transition';
-        nameInput.classList.remove('hidden');
-        nameInput.required = true;
-        submitBtn.textContent = 'إنشاء حساب جديد';
-      } else {
-        loginBtn.className = 'py-1.5 rounded-lg bg-teal-600 text-white transition';
-        regBtn.className = 'py-1.5 rounded-lg text-teal-300 transition';
-        nameInput.classList.add('hidden');
-        nameInput.required = false;
-        submitBtn.textContent = 'دخول بالبريد الإلكتروني';
-      }
-    }
-
-    async function signInWithGoogleTarteel() {
-      const errBox = document.getElementById('auth-error-box');
-      errBox.classList.add('hidden');
-      try {
-        const provider = new firebase.auth.GoogleAuthProvider();
-        await auth.signInWithPopup(provider);
-        closeAuthModal();
-        showToast('تم تسجيل الدخول بحساب Google بنجاح!');
-      } catch (err) {
-        errBox.textContent = 'خطأ في تسجيل الدخول بـ Google: ' + err.message;
-        errBox.classList.remove('hidden');
-      }
-    }
-
-    async function submitEmailAuthTarteel(e) {
-      e.preventDefault();
-      const errBox = document.getElementById('auth-error-box');
-      errBox.classList.add('hidden');
-      const email = document.getElementById('auth-email-input').value.trim();
-      const pass = document.getElementById('auth-pass-input').value;
-      const name = document.getElementById('auth-name-input').value.trim();
-
-      try {
-        if (authMode === 'register') {
-          const cred = await auth.createUserWithEmailAndPassword(email, pass);
-          if (name) await cred.user.updateProfile({ displayName: name });
-          showToast('تم إنشاء حسابك في ترتيل AI بنجاح!');
-        } else {
-          await auth.signInWithEmailAndPassword(email, pass);
-          showToast('مرحباً بعودتك إلى ترتيل AI!');
-        }
-        closeAuthModal();
-      } catch (err) {
-        errBox.textContent = 'خطأ: ' + err.message;
-        errBox.classList.remove('hidden');
-      }
-    }
-
-    async function signOutTarteelUser() {
-      await auth.signOut();
-      closeAuthModal();
-      showToast('تم تسجيل الخروج');
-    }
-
-    // ========================================================================
-    // BUILT-IN OFFLINE FALLBACK SURAHS + LIVE ALQURAN.CLOUD API FETCH
-    // ========================================================================
-    const FALLBACK_SURAHS = {
-      1: {
-        number: 1,
-        name: 'سُورَةُ الْفَاتِحَةِ',
-        revelationType: 'مكية',
-        ayahs: [
-          { number: 1, numberInSurah: 1, text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
-          { number: 2, numberInSurah: 2, text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ' },
-          { number: 3, numberInSurah: 3, text: 'الرَّحْمَٰنِ الرَّحِيمِ' },
-          { number: 4, numberInSurah: 4, text: 'مَالِكِ يَوْمِ الدِّينِ' },
-          { number: 5, numberInSurah: 5, text: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ' },
-          { number: 6, numberInSurah: 6, text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ' },
-          { number: 7, numberInSurah: 7, text: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ' }
-        ]
-      },
-      112: {
-        number: 112,
-        name: 'سُورَةُ الْإِخْلَاصِ',
-        revelationType: 'مكية',
-        ayahs: [
-          { number: 6222, numberInSurah: 1, text: 'قُلْ هُوَ اللَّهُ أَحَدٌ' },
-          { number: 6223, numberInSurah: 2, text: 'اللَّهُ الصَّمَدُ' },
-          { number: 6224, numberInSurah: 3, text: 'لَمْ يَلِدْ وَلَمْ يُولَدْ' },
-          { number: 6225, numberInSurah: 4, text: 'وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ' }
-        ]
-      }
-    };
-
-    let currentSurahData = FALLBACK_SURAHS[1];
-    let flatWords = []; // { word, normWord, ayahIdx, wordIdx, revealed, status }
-    let currentWordCursor = 0;
-    let selectedAyahIndex = 0;
-    let memorizeMode = false;
-    let isListening = false;
-    let recognition = null;
-    let mistakeCount = 0;
-    let mistakeLog = [];
-    let loopAyahEnabled = false;
-    let parchmentTheme = false;
-    let quranFontSize = 28;
-    let dailyAyat = Number(localStorage.getItem('tarteel_daily_ayat') || 0);
-    let dailyGoalTarget = Number(localStorage.getItem('tarteel_daily_goal') || 10);
-    let savedApiKey = localStorage.getItem('tarteel_api_key') || '';
     let savedReciter = localStorage.getItem('tarteel_reciter') || 'ar.alafasy';
+    let savedApiKey = localStorage.getItem('tarteel_api_key') || '';
+    let dailyGoalTarget = Math.max(1, Number(localStorage.getItem('tarteel_daily_goal') || 10));
+    let selectedAyahIndex = 0;
 
-    // Normalize Arabic text (remove tashkeel/diacritics & unify alef/hamza) for accurate voice matching
-    function normalizeArabic(text) {
-      return String(text || '')
-        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
-        .replace(/[أإآٱ]/g, 'ا')
-        .replace(/ى/g, 'ي')
-        .replace(/ؤ/g, 'و')
-        .replace(/ئ/g, 'ي')
-        .replace(/ة/g, 'ه')
-        .replace(/[^\u0621-\u064A\s]/g, '')
-        .trim();
-    }
-
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toast-box');
-      const el = document.createElement('div');
-      const border = type === 'error' ? 'border-rose-500/60 text-rose-200' : 'border-emerald-500/60 text-emerald-200';
-      el.className = `px-4 py-2.5 rounded-xl bg-[#0b1b17] border ${border} text-xs font-bold shadow-2xl`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-
-    // Initialize Surahs List & First Surah
-    window.onload = async () => {
-      document.getElementById('daily-ayat-count').textContent = dailyAyat;
-      document.getElementById('daily-goal-target').textContent = dailyGoalTarget;
-      await populateSurahDropdown();
-      await loadSurah(1);
-      setupSpeechRecognition();
-      const player = document.getElementById('ayah-audio-player');
-      player.onended = () => {
-        if (loopAyahEnabled) {
-          player.currentTime = 0;
-          player.play().catch(() => {});
+    let currentSurahData = {
+      number: 1,
+      name: 'سُورَةُ الْفَاتِحَةِ',
+      ayahs: [
+        {
+          number: 1,
+          numberInSurah: 1,
+          text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ'
+        },
+        {
+          number: 2,
+          numberInSurah: 2,
+          text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ'
         }
-      };
-      lucide.createIcons();
+      ]
     };
 
-    function toggleMushafPaperTheme() {
-      parchmentTheme = !parchmentTheme;
-      const card = document.getElementById('mushaf-card');
-      if (parchmentTheme) {
-        card.classList.add('mushaf-parchment');
-        showToast('تم تفعيل خلفية المصحف الورقي الكريمي');
-      } else {
-        card.classList.remove('mushaf-parchment');
-        showToast('تم تفعيل الوضع الليلي للمصحف');
-      }
-      renderMushaf();
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const toast = document.createElement('div');
+      const borderColor = type === 'error' ? 'border-rose-500/60 text-rose-200' : 'border-emerald-500/50 text-emerald-100';
+      toast.className = `px-4 py-2.5 rounded-xl bg-[#0a1f16]/95 border ${borderColor} text-xs font-bold shadow-xl`;
+      toast.textContent = message;
+      box.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
     }
 
-    function changeQuranFontSize(delta) {
-      quranFontSize = Math.min(44, Math.max(20, quranFontSize + delta));
-      document.getElementById('mushaf-verses-container').style.fontSize = `${quranFontSize}px`;
-    }
-
-    function toggleLoopAyah() {
-      loopAyahEnabled = !loopAyahEnabled;
-      document.getElementById('loop-btn-text').textContent = loopAyahEnabled ? 'تكرار: مفعل 🔁' : 'تكرار: متوقف';
-      showToast(loopAyahEnabled ? 'تم تفعيل التكرار التلقائي للآية للحفظ' : 'تم إيقاف التكرار');
-    }
-
-    function addMistakeEntry(expectedWord, spokenWord, ayahNum) {
-      mistakeLog.unshift({ expectedWord, spokenWord, ayahNum });
-      renderMistakeLog();
-    }
-
-    function clearMistakeLog() {
-      mistakeLog = [];
-      mistakeCount = 0;
-      renderMistakeLog();
-      updateAccuracyUI();
-    }
-
-    function renderMistakeLog() {
-      document.getElementById('mistakes-badge-count').textContent = mistakeLog.length;
-      const list = document.getElementById('mistake-log-list');
-      if (mistakeLog.length === 0) {
-        list.innerHTML = `<div class="text-teal-300/60 text-[11px]">لا توجد أخطاء مسجلة في هذه الجلسة — تلاوتك ممتازة!</div>`;
-        return;
-      }
-      list.innerHTML = mistakeLog
-        .slice(0, 12)
-        .map(
-          (m) => `
-          <div class="p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-between gap-2">
-            <div>
-              <span class="text-rose-300 font-bold">الآية ${m.ayahNum}:</span>
-              <span class="text-white">المتوقع "<strong class="text-emerald-300">${m.expectedWord}</strong>"</span>
-            </div>
-            <span class="text-[11px] text-rose-300/80">نطقت: ${m.spokenWord}</span>
-          </div>`
-        )
-        .join('');
-    }
-
-    async function populateSurahDropdown() {
+    async function hydrateSurahData(surahNumber = 1) {
       const select = document.getElementById('surah-select');
       try {
-        const res = await fetch('https://api.alquran.cloud/v1/surah');
-        const json = await res.json();
-        if (json.code === 200 && Array.isArray(json.data)) {
-          select.innerHTML = json.data
-            .map((s) => `<option value="${s.number}">${s.number}. ${s.name} (${s.numberOfAyahs} آيات)</option>`)
-            .join('');
-          return;
+        const listResp = await fetch('https://api.alquran.cloud/v1/surah');
+        if (listResp.ok && select && select.options.length === 0) {
+          const listJson = await listResp.json();
+          (listJson.data || []).forEach((s) => {
+            const opt = document.createElement('option');
+            opt.value = s.number;
+            opt.textContent = `${s.number}. ${s.name}`;
+            select.appendChild(opt);
+          });
+          select.value = String(surahNumber);
         }
-      } catch (e) {
-        console.warn('Using offline Surah list');
-      }
-      select.innerHTML = `
-        <option value="1">1. سُورَةُ الْفَاتِحَةِ (7 آيات)</option>
-        <option value="112">112. سُورَةُ الْإِخْلَاصِ (4 آيات)</option>
-      `;
-    }
 
-    async function loadSurah(surahNumber) {
-      const num = Number(surahNumber) || 1;
-      try {
-        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
-        const json = await res.json();
-        if (json.code === 200 && json.data) {
-          currentSurahData = {
-            number: json.data.number,
-            name: json.data.name,
-            revelationType: json.data.revelationType === 'Meccan' ? 'مكية' : 'مدنية',
-            ayahs: json.data.ayahs
-          };
-        } else if (FALLBACK_SURAHS[num]) {
-          currentSurahData = FALLBACK_SURAHS[num];
+        const resp = await fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/quran-uthmani`);
+        if (!resp.ok) return;
+        const json = await resp.json();
+        if (json?.data?.ayahs?.length) {
+          currentSurahData = json.data;
+          selectedAyahIndex = 0;
+          const titleEl = document.getElementById('surah-title-display');
+          const metaEl = document.getElementById('surah-meta-badge');
+          const previewEl = document.getElementById('selected-ayah-preview');
+          const badgeEl = document.getElementById('selected-ayah-badge');
+          if (titleEl) titleEl.textContent = json.data.name;
+          if (metaEl) {
+            const revType = json.data.revelationType === 'Meccan' ? 'مكية' : 'مدنية';
+            metaEl.textContent = `${revType} • ${json.data.ayahs.length} آيات`;
+          }
+          if (previewEl) previewEl.textContent = json.data.ayahs[0].text;
+          if (badgeEl) badgeEl.textContent = `الآية ${json.data.ayahs[0].numberInSurah}`;
         }
       } catch {
-        if (FALLBACK_SURAHS[num]) currentSurahData = FALLBACK_SURAHS[num];
+        // Keep fallback Surah data if offline
       }
-
-      buildFlatWords();
-      selectAyah(0);
-      renderMushaf();
     }
 
-    function buildFlatWords() {
-      flatWords = [];
-      currentWordCursor = 0;
-      mistakeCount = 0;
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+      const goalEl = document.getElementById('daily-goal-target');
+      if (goalEl) goalEl.textContent = String(dailyGoalTarget);
+      hydrateSurahData(1);
+    });
 
-      currentSurahData.ayahs.forEach((ayah, aIdx) => {
-        let text = ayah.text;
-        // Strip leading Bismillah from Ayah 1 except Al-Fatihah
-        if (currentSurahData.number !== 1 && aIdx === 0) {
-          text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '').replace(/^بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\s*/, '');
-        }
-        const words = text.trim().split(/\s+/).filter(Boolean);
-        words.forEach((w, wIdx) => {
-          flatWords.push({
-            word: w,
-            normWord: normalizeArabic(w),
-            ayahIdx: aIdx,
-            ayahNumberInSurah: ayah.numberInSurah,
-            globalAyahNumber: ayah.number,
-            wordIdx: wIdx,
-            revealed: !memorizeMode,
-            status: 'pending' // 'pending' | 'correct' | 'mistake'
-          });
-        });
-      });
-    }
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
 
-    function renderMushaf() {
-      document.getElementById('surah-title-display').textContent = currentSurahData.name;
-      document.getElementById('surah-meta-badge').textContent = `${currentSurahData.revelationType} • ${currentSurahData.ayahs.length} آيات`;
-      const bismillahEl = document.getElementById('bismillah-banner');
-      if (currentSurahData.number === 1 || currentSurahData.number === 9) {
-        bismillahEl.classList.add('hidden');
-      } else {
-        bismillahEl.classList.remove('hidden');
-      }
-
-      const container = document.getElementById('mushaf-verses-container');
-      container.innerHTML = '';
-
-      // Group words by ayahIdx
-      const grouped = {};
-      flatWords.forEach((item, idx) => {
-        if (!grouped[item.ayahIdx]) grouped[item.ayahIdx] = [];
-        grouped[item.ayahIdx].push({ ...item, flatIdx: idx });
-      });
-
-      Object.keys(grouped).forEach((aIdxStr) => {
-        const aIdx = Number(aIdxStr);
-        const ayahWords = grouped[aIdx];
-        const ayahObj = currentSurahData.ayahs[aIdx];
-
-        const ayahSpan = document.createElement('span');
-        const isSelected = aIdx === selectedAyahIndex;
-        ayahSpan.className = `inline px-1.5 py-1 rounded-xl cursor-pointer transition ${
-          isSelected ? 'bg-emerald-500/15 ring-1 ring-emerald-500/40' : 'hover:bg-emerald-900/30'
-        }`;
-        ayahSpan.onclick = () => selectAyah(aIdx);
-
-        ayahWords.forEach((wObj) => {
-          const wSpan = document.createElement('span');
-          let cls = 'inline-block mx-1 px-1 rounded transition-all duration-200 ';
-          if (!wObj.revealed && wObj.status === 'pending') {
-            cls += 'word-hidden ';
-          } else if (wObj.status === 'correct') {
-            cls += parchmentTheme ? 'text-teal-700 bg-teal-500/15 ' : 'text-teal-400 bg-teal-500/15 ';
-          } else if (wObj.status === 'mistake') {
-            cls += 'text-rose-500 bg-rose-500/20 underline decoration-wavy ';
-          } else if (wObj.flatIdx === currentWordCursor && isListening) {
-            cls += 'text-amber-400 bg-amber-500/15 ';
+    async function installWebApp() {
+      try {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice?.outcome === 'accepted') {
+            showToast('تم تثبيت الموقع كتطبيق بنجاح!');
           } else {
-            cls += 'verse-word-default ';
+            showToast('تم إلغاء التثبيت');
           }
-          wSpan.className = cls;
-          wSpan.textContent = wObj.word;
-          ayahSpan.appendChild(wSpan);
-        });
-
-        // Ayah End Rosette Number
-        const endMarker = document.createElement('span');
-        endMarker.className = 'inline-flex items-center justify-center mx-1.5 text-amber-400 text-xl font-bold';
-        endMarker.textContent = `﴿${ayahObj.numberInSurah}﴾`;
-        ayahSpan.appendChild(endMarker);
-
-        container.appendChild(ayahSpan);
-      });
-
-      updateAccuracyUI();
-    }
-
-    function selectAyah(aIdx) {
-      selectedAyahIndex = aIdx;
-      const ayah = currentSurahData.ayahs[aIdx];
-      if (!ayah) return;
-      document.getElementById('selected-ayah-badge').textContent = `الآية ${ayah.numberInSurah}`;
-      document.getElementById('selected-ayah-preview').textContent = ayah.text;
-      renderMushaf();
-    }
-
-    function toggleMemorizeMode() {
-      memorizeMode = !memorizeMode;
-      const btnText = document.getElementById('memorize-btn-text');
-      const eyeIcon = document.getElementById('eye-icon');
-      if (memorizeMode) {
-        btnText.textContent = 'إظهار الآيات';
-        eyeIcon.setAttribute('data-lucide', 'eye');
-        flatWords.forEach((w) => {
-          if (w.status !== 'correct') w.revealed = false;
-        });
-        showToast('تم تفعيل وضع اختبار الحفظ — اقرأ وسأكشف الآيات بصوتك!');
-      } else {
-        btnText.textContent = 'وضع اختبار الحفظ (إخفاء)';
-        eyeIcon.setAttribute('data-lucide', 'eye-off');
-        flatWords.forEach((w) => (w.revealed = true));
+          deferredInstallPrompt = null;
+          return;
+        }
+      } catch {
+        // Fallback below
       }
-      lucide.createIcons();
-      renderMushaf();
-    }
 
-    function revealNextHintWord() {
-      if (currentWordCursor < flatWords.length) {
-        flatWords[currentWordCursor].revealed = true;
-        renderMushaf();
-        showToast(`تلميح: ${flatWords[currentWordCursor].word}`);
-      }
-    }
-
-    function resetRecitationProgress() {
-      buildFlatWords();
-      renderMushaf();
-      document.getElementById('live-transcript-box').textContent = 'تمت إعادة ضبط التلاوة. ابدأ القراءة من الآية الأولى...';
-    }
-
-    function updateAccuracyUI() {
-      const totalAttempted = currentWordCursor + mistakeCount;
-      const pct = totalAttempted === 0 ? 100 : Math.max(0, Math.round((currentWordCursor / totalAttempted) * 100));
-      document.getElementById('accuracy-pct').textContent = `${pct}%`;
+      const appHtml = document.documentElement.outerHTML;
+      const blob = new Blob([`<!DOCTYPE html>\n${appHtml}`], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tarteel-ai-app.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('من قائمة المتصفح يمكنك اختيار "إضافة إلى الشاشة الرئيسية" أو تنزيل ملف التطبيق!');
     }
 
     // ========================================================================
-    // REAL-TIME VOICE RECITATION RECOGNITION & WORD MATCHING
-    // ========================================================================
-    function setupSpeechRecognition() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return;
-      recognition = new SR();
-      recognition.lang = 'ar-SA';
-      recognition.continuous = true;
-      recognition.interimResults = true;
-
-      recognition.onstart = () => {
-        isListening = true;
-        document.getElementById('btn-mic-toggle').classList.add('mic-active', 'from-rose-500', 'to-red-700');
-        document.getElementById('mic-icon').setAttribute('data-lucide', 'mic-off');
-        document.getElementById('mic-status-title').textContent = 'جاري الاستماع لتلاوتك... اقرأ الآن';
-        lucide.createIcons();
-      };
-
-      recognition.onresult = (event) => {
-        let spokenChunk = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          spokenChunk += ' ' + event.results[i][0].transcript;
-        }
-        const cleanSpoken = spokenChunk.trim();
-        if (!cleanSpoken) return;
-
-        document.getElementById('live-transcript-box').textContent = `سمعت: "${cleanSpoken}"`;
-        matchSpokenWordsAgainstQuran(cleanSpoken);
-      };
-
-      recognition.onerror = (e) => {
-        if (e.error !== 'no-speech') {
-          showToast('تنبيه الميكروفون: ' + e.error, 'error');
-        }
-      };
-
-      recognition.onend = () => {
-        if (isListening) {
-          try { recognition.start(); } catch {}
-        }
-      };
-    }
-
-    function toggleRecitationMic() {
-      if (!recognition) {
-        showToast('متصفحك لا يدعم التعرف الصوتي المباشر، جرب Chrome أو Edge', 'error');
-        return;
-      }
-      if (isListening) {
-        isListening = false;
-        recognition.stop();
-        document.getElementById('btn-mic-toggle').classList.remove('mic-active', 'from-rose-500', 'to-red-700');
-        document.getElementById('mic-icon').setAttribute('data-lucide', 'mic');
-        document.getElementById('mic-status-title').textContent = 'توقف الاستماع — اضغط للمتابعة';
-        lucide.createIcons();
-      } else {
-        try {
-          recognition.start();
-        } catch {}
-      }
-    }
-
-    function matchSpokenWordsAgainstQuran(spokenText) {
-      const spokenTokens = normalizeArabic(spokenText).split(/\s+/).filter(Boolean);
-      spokenTokens.forEach((tok) => {
-        if (currentWordCursor >= flatWords.length) return;
-        const target = flatWords[currentWordCursor];
-
-        // Allow exact match or close root similarity (first 3 letters match)
-        const isMatch =
-          tok === target.normWord ||
-          (tok.length >= 3 && target.normWord.startsWith(tok.slice(0, 3))) ||
-          (target.normWord.length >= 3 && tok.startsWith(target.normWord.slice(0, 3)));
-
-        if (isMatch) {
-          target.status = 'correct';
-          target.revealed = true;
-          selectAyah(target.ayahIdx);
-          currentWordCursor++;
-
-          // Increment daily ayat streak when completing an ayah
-          if (currentWordCursor === flatWords.length || flatWords[currentWordCursor].ayahIdx !== target.ayahIdx) {
-            dailyAyat++;
-            localStorage.setItem('tarteel_daily_ayat', String(dailyAyat));
-            document.getElementById('daily-ayat-count').textContent = dailyAyat;
-            syncProgressToCloud();
-          }
-
-          if (currentWordCursor === flatWords.length) {
-            showToast('ما شاء الله! أتممت تلاوة السورة بنجاح 🎉');
-          }
-        } else if (tok.length >= 2) {
-          // Highlight mistake gently if user recited a different word & record in Mistake Log
-          if (target.status !== 'mistake') {
-            addMistakeEntry(target.word, tok, target.ayahNumberInSurah);
-          }
-          target.status = 'mistake';
-          target.revealed = true;
-          mistakeCount++;
-        }
-      });
-      renderMushaf();
-    }
-
-    // ========================================================================
-    // AUDIO RECITATION PLAYER & AI TAFSIR / TAJWEED COACH
+    // AUDIO RECITATION PLAYER, DOWNLOADER & AI TAFSIR / TAJWEED COACH
     // ========================================================================
     function playAyahRecitation() {
       const ayah = currentSurahData.ayahs[selectedAyahIndex];
@@ -1009,6 +761,83 @@
       player.src = `https://cdn.islamic.network/quran/audio/128/${savedReciter}/${ayah.number}.mp3`;
       player.play().catch(() => showToast('تعذر تشغيل الصوت حالياً', 'error'));
       showToast(`جاري تشغيل الآية ${ayah.numberInSurah}...`);
+    }
+
+    async function triggerAudioFileDownload(url, filename) {
+      try {
+        showToast('جاري تجهيز ملف التنزيل...');
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error('Network error');
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        showToast(`تم تنزيل ${filename} بنجاح!`);
+      } catch {
+        // Fallback direct link download if CORS blocks blob fetch
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('تم فتح رابط التنزيل المباشر');
+      }
+    }
+
+    function downloadSelectedAyahAudio() {
+      const ayah = currentSurahData.ayahs[selectedAyahIndex];
+      if (!ayah) return;
+      const url = `https://cdn.islamic.network/quran/audio/128/${savedReciter}/${ayah.number}.mp3`;
+      const surahNum = String(currentSurahData.number || 1).padStart(3, '0');
+      const ayahNum = String(ayah.numberInSurah || 1).padStart(3, '0');
+      triggerAudioFileDownload(url, `surah-${surahNum}-ayah-${ayahNum}-${savedReciter}.mp3`);
+    }
+
+    function downloadFullSurahAudio() {
+      const surahNum = String(currentSurahData.number || 1).padStart(3, '0');
+      const url = `https://cdn.islamic.network/quran/audio-surah/128/${savedReciter}/${currentSurahData.number || 1}.mp3`;
+      triggerAudioFileDownload(url, `surah-${surahNum}-${savedReciter}.mp3`);
+    }
+
+    function downloadRegionalPrepFile() {
+      const ayah = currentSurahData?.ayahs?.[selectedAyahIndex];
+      const surahTitle = currentSurahData?.name || 'سورة الفاتحة';
+      const ayahText = ayah?.text || '';
+      const ayahNum = ayah?.numberInSurah || 1;
+
+      const regionalSheet = [
+        '==================================================',
+        'ملف المراجعة والتنزيـل الخاص بالجهوي - منصة ترتيل AI',
+        '==================================================',
+        `السورة المختارة: ${surahTitle}`,
+        `الآية المحددة (${ayahNum}): ${ayahText}`,
+        '',
+        'محاور المراجعة المركزة للامتحان الجهوي:',
+        '1. ضبط الحفظ واستظهار الآيات بدقة مع الانتباه للرسم والإملاء.',
+        '2. استخراج المضامين الأساسية والقيم المستفادة من النصوص والآيات.',
+        '3. الربط بين مضمون النص والوضعيات التقويمية والأسئلة المنهجية.',
+        '4. التدرب على الإجابة المنظمة والواضحة وفق سلم التنقيط.',
+        '=================================================='
+      ].join('\n');
+
+      const blob = new Blob([regionalSheet], { type: 'text/plain;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = `jihawi-review-surah-${currentSurahData?.number || 1}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      showToast('تم تنزيل ملف مراجعة الجهوي بنجاح!');
     }
 
     async function askAiAboutSelectedAyah(mode) {
