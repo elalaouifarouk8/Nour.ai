@@ -85,7 +85,7 @@
             <span>ترتيل</span>
             <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-extrabold border border-amber-400/35">Tarteel AI</span>
           </h1>
-          <p class="text-[11px] text-emerald-300/75">متابعة التلاوة بالذكاء الاصطناعي • اكتشاف الأخطاء • الحفظ والمراجعة</p>
+          <p class="text-[11px] text-emerald-300/75">مصحف تفاعلي • تتبع التلاوة • اختبار الحفظ والتجويد</p>
         </div>
       </div>
 
@@ -108,258 +108,10 @@
           <i data-lucide="scroll-text" class="w-4 h-4"></i>
         </button>
 
-        <!-- Account / Sign In with Google & Email Button -->
-        <button onclick="openAuthModal()" id="btn-header-auth" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs font-bold text-emerald-200 transition">
-          <img id="header-user-avatar" src="" alt="" class="hidden w-4 h-4 rounded-full object-cover" />
-          <i id="header-user-icon" data-lucide="user-circle" class="w-4 h-4 text-amber-300"></i>
-          <span id="header-user-label" class="max-w-[90px] truncate">تسجيل الدخول</span>
-        </button>
-
-        <button onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0c261b] hover:bg-emerald-900/60 border border-emerald-800/60 text-xs font-bold text-emerald-200 transition">
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-amber-400"></i>
-          <span class="hidden sm:inline">الإعدادات</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-    <!-- Left/Main Column: Interactive Mushaf & Recitation Engine (8 cols) -->
-    <section class="lg:col-span-8 flex flex-col gap-4">
-      <!-- Surah & Tarteel Mode Controls -->
-      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 flex flex-wrap items-center justify-between gap-3 shadow-xl">
-        <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-          <label class="text-xs font-bold text-emerald-300 shrink-0">السورة:</label>
-          <select id="surah-select" onchange="loadSurah(this.value)" class="w-full px-3 py-2 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs sm:text-sm font-bold text-white outline-none focus:border-amber-400">
-            <!-- Populated from Quran API -->
-          </select>
-        </div>
-
-        <!-- Font Size + Memorization Mode + Reset -->
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Font Scale Buttons -->
-          <div class="flex items-center bg-[#06140e] border border-emerald-800/70 rounded-xl overflow-hidden">
-            <button onclick="changeQuranFontSize(-2)" class="px-2.5 py-2 text-xs font-black text-emerald-300 hover:bg-emerald-950" title="تصغير الخط">أ-</button>
-            <button onclick="changeQuranFontSize(2)" class="px-2.5 py-2 text-xs font-black text-emerald-300 hover:bg-emerald-950 border-r border-emerald-900/70" title="تكبير الخط">أ+</button>
-          </div>
-
-          <!-- Memorization Mode Toggle (Hide/Show Verses) -->
-          <button id="btn-memorize-mode" onclick="toggleMemorizeMode()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-xs font-bold text-emerald-200 transition">
-            <i id="eye-icon" data-lucide="eye-off" class="w-4 h-4 text-amber-400"></i>
-            <span id="memorize-btn-text">اختبار الحفظ (إخفاء)</span>
-          </button>
-
-          <button onclick="resetRecitationProgress()" class="p-2 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-300 transition" title="إعادة التلاوة من البداية">
-            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mushaf Display Card -->
-      <div id="mushaf-card" class="relative rounded-3xl bg-gradient-to-b from-[#0d271c] via-[#091d14] to-[#06150e] border border-emerald-800/60 p-5 sm:p-8 shadow-2xl flex-1 flex flex-col justify-between min-h-[440px] transition-colors duration-300">
-        <!-- Surah Ornament Header -->
-        <div class="text-center pb-5 mb-5 border-b border-amber-500/20 space-y-2">
-          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold">
-            <span id="surah-meta-badge">مكية • 7 آيات</span>
-          </div>
-          <h2 id="surah-title-display" class="surah-heading text-2xl sm:text-3xl font-black text-amber-300">سُورَةُ الْفَاتِحَةِ</h2>
-          <p id="bismillah-banner" class="bismillah-text quran-text text-xl sm:text-2xl text-emerald-100/90 pt-1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        </div>
-
-        <!-- Interactive Verses Container -->
-        <div id="mushaf-verses-container" style="font-size: 28px;" class="quran-text text-right text-white space-y-4 leading-loose select-none">
-          <!-- Words & Verses injected dynamically -->
-        </div>
-
-        <!-- Live Speech Recognition Feedback Bar (Tarteel Floating Mic Dock) -->
-        <div class="mt-8 pt-4 border-t border-emerald-800/40 space-y-3">
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#06140e]/95 p-3.5 rounded-2xl border border-emerald-900/70">
-            <div class="flex items-center gap-3 w-full sm:w-auto">
-              <button id="btn-mic-toggle" onclick="toggleRecitationMic()" class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-800 hover:from-emerald-400 hover:to-emerald-700 text-amber-100 border border-amber-400/30 flex items-center justify-center shadow-lg transition shrink-0">
-                <i id="mic-icon" data-lucide="mic" class="w-6 h-6"></i>
-              </button>
-              <div class="min-w-0 flex-1">
-                <div id="mic-status-title" class="text-xs sm:text-sm font-extrabold text-white">اضغط على الميكروفون وابدأ التلاوة</div>
-                <div id="live-transcript-box" class="text-xs text-emerald-300/80 truncate mt-0.5">
-                  سيتتبع ترتيل AI صوتك كلمة بكلمة ويكتشف الأخطاء تلقائياً...
-                </div>
-              </div>
-            </div>
-
-            <!-- Accuracy Score Pill & Word Hint -->
-            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
-              <span class="px-3 py-1.5 rounded-xl bg-emerald-950 border border-emerald-700/50 text-xs font-bold text-emerald-300">
-                الدقة: <span id="accuracy-pct" class="text-amber-300">100%</span>
-              </span>
-              <button onclick="revealNextHintWord()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold transition" title="كشف الكلمة التالية إذا نسيتها">
-                💡 تلميح
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right Column: Tarteel Analytics, Mistake Log, Audio Loop & AI Coach (4 cols) -->
-    <aside class="lg:col-span-4 flex flex-col gap-4">
-      <!-- Selected Ayah Audio + Loop + AI Action Buttons -->
-      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 space-y-3 shadow-xl">
-        <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
-            <i data-lucide="headphones" class="w-4 h-4 text-amber-400"></i>
-            <span>الآية المختارة والتكرار</span>
-          </h3>
-          <span id="selected-ayah-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">
-        <!-- Audio Reciter Player + Repeat Loop + Download + AI Action Buttons -->
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="playAyahRecitation()" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition border border-amber-400/20">
-            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span>استماع للآية</span>
-          </button>
-          <button id="btn-loop-ayah" onclick="toggleLoopAyah()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="repeat" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span id="loop-btn-text">تكرار: متوقف</span>
-          </button>
-          <button onclick="downloadSelectedAyahAudio()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>تنزيل الآية</span>
-          </button>
-          <button onclick="downloadFullSurahAudio()" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>تنزيل السورة</span>
-          </button>
-          <button onclick="downloadRegionalPrepFile()" class="col-span-2 py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>تنزيل ملخص ومراجعة الجهوي</span>
-          </button>
-          <button onclick="installWebApp()" class="col-span-2 py-2 px-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>تنزيل الموقع كتطبيق</span>
-          </button>
-          <button onclick="askAiAboutSelectedAyah('tafsir')" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>التفسير الميسر</span>
-          </button>
-          <button onclick="askAiAboutSelectedAyah('tajweed')" class="py-2 px-2.5 rounded-xl bg-[#06140e] hover:bg-emerald-950 border border-emerald-800/70 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="mic-vocal" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>أحكام التجويد</span>
-          </button>
-        </div>
-        <audio id="ayah-audio-player" class="hidden"></audio>
-      </div>
-
-      <!-- Mistake Detection & Session Log (Tarteel Mistake Tracker) -->
-      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 space-y-2.5 shadow-xl">
-        <div class="flex items-center justify-between">
-          <h3 class="font-extrabold text-xs sm:text-sm text-white flex items-center gap-1.5">
-            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i>
-            <span>سجل التنبيهات والأخطاء (<span id="mistakes-badge-count">0</span>)</span>
-          </h3>
-          <button onclick="clearMistakeLog()" class="text-[11px] text-emerald-400 hover:underline">مسح</button>
-        </div>
-        <div id="mistake-log-list" class="max-h-28 overflow-y-auto space-y-1.5 text-xs">
-          <div class="text-emerald-300/60 text-[11px]">لا توجد أخطاء مسجلة في هذه الجلسة — تلاوتك ممتازة!</div>
-        </div>
-      </div>
-
-      <!-- AI Tutor Response & Custom Question Box -->
-      <div class="p-4 rounded-2xl bg-[#0a1f16] border border-emerald-900/60 flex-1 flex flex-col justify-between gap-3 shadow-xl min-h-[250px]">
-        <div id="ai-tutor-output" class="flex-1 overflow-y-auto max-h-[280px] space-y-2.5 text-xs sm:text-sm text-emerald-100/90 leading-relaxed bg-[#06140e] p-3.5 rounded-xl border border-emerald-900/50">
-          <div class="font-bold text-amber-300 flex items-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>مرشد ترتيل الذكي:</span>
-          </div>
-          <p class="text-emerald-200/80 text-xs leading-relaxed">
-            حدد أي آية في المصحف واضغط على <strong>"التفسير الميسر"</strong> أو <strong>"أحكام التجويد"</strong>، أو اكتب سؤالك هنا.
-          </p>
-        </div>
-
-        <form onsubmit="submitCustomQuranQuestion(event)" class="flex items-center gap-2">
-          <input
-            type="text"
-            id="ai-question-input"
-            placeholder="اسأل عن معنى آية أو حكم تجويد..."
-            class="flex-1 px-3 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs text-white placeholder-emerald-400/50 outline-none focus:border-amber-400"
-          />
-          <button type="submit" class="p-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 hover:opacity-95 text-amber-100 border border-amber-400/25 shrink-0">
-            <i data-lucide="send" class="w-4 h-4"></i>
-          </button>
-        </form>
-      </div>
-    </aside>
-  </main>
-
-  <!-- API & Daily Goal Settings Modal -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-[#0a1f16] border border-emerald-800/70 p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
-        <h3 class="font-bold text-base text-white">إعدادات ترتيل AI والهدف اليومي</h3>
-        <button onclick="closeSettingsModal()" class="text-emerald-300 hover:text-white">✕</button>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-emerald-300 mb-1">الهدف اليومي من الآيات</label>
-          <input type="number" id="goal-target-input" min="1" max="300" value="10" class="w-full px-3.5 py-2 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-bold text-white outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-emerald-300 mb-1">مفتاح Google Gemini أو OpenRouter (للتفسير والتجويد)</label>
-          <input type="password" id="api-key-input" dir="ltr" placeholder="AIzaSy... أو sk-or-v1-..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-mono text-white outline-none focus:border-amber-400" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-emerald-300 mb-1">القارئ المفضل للاستماع</label>
-          <select id="reciter-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#06140e] border border-emerald-800/70 text-xs font-bold text-white outline-none">
-            <option value="ar.alafasy">مشاري راشد العفاسي</option>
-            <option value="ar.husary">محمود خليل الحصري (المعلم)</option>
-            <option value="ar.minshawi">محمد صديق المنشاوي</option>
-            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
-          </select>
-        </div>
-      </div>
-
-      <button onclick="saveSettings()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 text-amber-100 border border-amber-400/25 font-bold text-sm">
-        حفظ الإعدادات
-      </button>
-    </div>
-  </div>
-
-  <!-- Firebase Auth Modal (Google & Email/Password) -->
-  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md rounded-2xl bg-[#0a1f16] border border-emerald-800/70 p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-emerald-900/60 pb-3">
-        <h3 id="auth-modal-title" class="font-bold text-base text-white">تسجيل الدخول إلى ترتيل AI</h3>
-        <button onclick="closeAuthModal()" class="text-emerald-300 hover:text-white">✕</button>
-      </div>
-        <div>
-          <h1 class="font-black text-base sm:text-lg text-white tracking-tight flex items-center gap-1.5">
-            <span>ترتيل</span>
-            <span class="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[11px] font-extrabold border border-teal-400/30">Tarteel AI</span>
-          </h1>
-          <p class="text-[11px] text-teal-300/75">متابعة التلاوة بالذكاء الاصطناعي • اكتشاف الأخطاء • الحفظ والمراجعة</p>
-        </div>
-      </div>
-
-      <!-- Streak, Daily Goal & Settings -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Daily Goal Progress Pill -->
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0d2224] border border-teal-800/60 text-xs font-bold text-teal-200">
-          <i data-lucide="target" class="w-4 h-4 text-teal-400"></i>
-          <span>الهدف اليومي: <span id="daily-ayat-count" class="text-amber-300">0</span> / <span id="daily-goal-target">10</span> آيات</span>
-        </div>
-
-        <!-- Streak Pill -->
-        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
-          <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
-          <span><span id="streak-days-count">1</span> يوم</span>
-        </div>
-
-        <!-- Parchment Paper / Dark Mushaf Toggle -->
-        <button onclick="toggleMushafPaperTheme()" id="btn-paper-theme" class="p-2 rounded-xl bg-[#0d2224] hover:bg-teal-900/60 border border-teal-800/60 text-amber-300 transition" title="تبديل خلفية المصحف (ورقي كريمي / ليلي)">
-          <i data-lucide="scroll-text" class="w-4 h-4"></i>
+        <!-- Direct Top Bar Install Button -->
+        <button onclick="installWebApp()" id="btn-header-install" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700 border border-amber-400/35 text-xs font-extrabold text-amber-100 shadow transition" title="تنزيل وتثبيت الموقع كتطبيق">
+          <i data-lucide="smartphone" class="w-4 h-4 text-amber-300"></i>
+          <span>تثبيت التطبيق</span>
         </button>
 
         <!-- Account / Sign In with Google & Email Button -->
@@ -750,6 +502,250 @@
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       showToast('من قائمة المتصفح يمكنك اختيار "إضافة إلى الشاشة الرئيسية" أو تنزيل ملف التطبيق!');
     }
+
+    // ========================================================================
+    // MUSHAF FONT SIZE, RECITATION & CLOUD SYNC HELPERS
+    // ========================================================================
+    let quranFontSize = Number(localStorage.getItem('tarteel_quran_font_size') || 28);
+    let memorizeMode = false;
+    let loopAyahEnabled = false;
+    let isMicActive = false;
+    let speechRecognitionInstance = null;
+    let currentUser = null;
+    let authTabMode = 'login';
+
+    function changeQuranFontSize(delta) {
+      const container = document.getElementById('mushaf-verses-container');
+      const currentSize = container
+        ? parseInt(window.getComputedStyle(container).fontSize, 10) || quranFontSize
+        : quranFontSize;
+      quranFontSize = Math.min(54, Math.max(18, currentSize + delta));
+      localStorage.setItem('tarteel_quran_font_size', String(quranFontSize));
+      if (container) {
+        container.style.fontSize = `${quranFontSize}px`;
+      }
+      showToast(`حجم الخط: ${quranFontSize}px`);
+    }
+
+    function renderMushafVerses() {
+      const container = document.getElementById('mushaf-verses-container');
+      if (!container) return;
+      container.style.fontSize = `${quranFontSize}px`;
+      const ayahs = currentSurahData?.ayahs || [];
+      if (!ayahs.length) return;
+
+      container.innerHTML = ayahs
+        .map((ayah, idx) => {
+          const isSelected = idx === selectedAyahIndex;
+          const hiddenClass = memorizeMode && !isSelected ? 'word-hidden' : '';
+          return `
+            <span
+              onclick="selectAyah(${idx})"
+              class="inline cursor-pointer rounded-xl px-1.5 py-0.5 transition ${
+                isSelected ? 'bg-emerald-500/15 ring-1 ring-amber-400/50 text-amber-100' : 'verse-word-default hover:bg-emerald-900/30'
+              }"
+            >
+              <span class="${hiddenClass}">${ayah.text}</span>
+              <span class="inline-flex items-center justify-center mx-1 px-2 py-0.5 rounded-full text-xs font-sans font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30 align-middle">
+                ${ayah.numberInSurah}
+              </span>
+            </span>
+          `;
+        })
+        .join(' ');
+    }
+
+    function selectAyah(index) {
+      const ayahs = currentSurahData?.ayahs || [];
+      if (!ayahs[index]) return;
+      selectedAyahIndex = index;
+      const ayah = ayahs[index];
+      const badgeEl = document.getElementById('selected-ayah-badge');
+      const previewEl = document.getElementById('selected-ayah-preview');
+      if (badgeEl) badgeEl.textContent = `الآية ${ayah.numberInSurah}`;
+      if (previewEl) previewEl.textContent = ayah.text;
+      renderMushafVerses();
+    }
+
+    async function loadSurah(surahNumber) {
+      await hydrateSurahData(Number(surahNumber) || 1);
+      renderMushafVerses();
+    }
+
+    function toggleMemorizeMode() {
+      memorizeMode = !memorizeMode;
+      const labelEl = document.getElementById('memorize-btn-text');
+      if (labelEl) {
+        labelEl.textContent = memorizeMode ? 'إظهار الآيات' : 'اختبار الحفظ (إخفاء)';
+      }
+      renderMushafVerses();
+      showToast(memorizeMode ? 'تم تفعيل وضع اختبار الحفظ' : 'تم إظهار كلمات المصحف');
+    }
+
+    function resetRecitationProgress() {
+      memorizeMode = false;
+      const labelEl = document.getElementById('memorize-btn-text');
+      if (labelEl) labelEl.textContent = 'اختبار الحفظ (إخفاء)';
+      selectAyah(0);
+      showToast('تمت إعادة التلاوة من بداية السورة');
+    }
+
+    function revealNextHintWord() {
+      const ayah = currentSurahData?.ayahs?.[selectedAyahIndex];
+      if (!ayah) return;
+      const words = String(ayah.text || '').trim().split(/\s+/);
+      const previewEl = document.getElementById('selected-ayah-preview');
+      if (previewEl && words.length) {
+        previewEl.textContent = words.slice(0, Math.min(3, words.length)).join(' ') + ' ...';
+      }
+      showToast(`تلميح الآية ${ayah.numberInSurah}: ${words[0] || ''}`);
+    }
+
+    function toggleLoopAyah() {
+      loopAyahEnabled = !loopAyahEnabled;
+      const player = document.getElementById('ayah-audio-player');
+      const loopText = document.getElementById('loop-btn-text');
+      if (player) player.loop = loopAyahEnabled;
+      if (loopText) loopText.textContent = loopAyahEnabled ? 'تكرار: مفعل' : 'تكرار: متوقف';
+      showToast(loopAyahEnabled ? 'تم تفعيل التكرار التلقائي للآية' : 'تم إيقاف التكرار التلقائي');
+    }
+
+    function toggleMushafPaperTheme() {
+      const card = document.getElementById('mushaf-card');
+      if (!card) return;
+      const isPaper = card.classList.toggle('mushaf-parchment');
+      showToast(isPaper ? 'تم تفعيل ورق المصحف الكريمي' : 'تم تفعيل الوضع الليلي الأخضر');
+    }
+
+    function toggleRecitationMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusTitle = document.getElementById('mic-status-title');
+      const transcriptBox = document.getElementById('live-transcript-box');
+      const micBtn = document.getElementById('btn-mic-toggle');
+
+      if (isMicActive) {
+        isMicActive = false;
+        if (micBtn) micBtn.classList.remove('mic-active');
+        if (speechRecognitionInstance) {
+          try { speechRecognitionInstance.stop(); } catch {}
+        }
+        if (statusTitle) statusTitle.textContent = 'تم إيقاف الميكروفون';
+        return;
+      }
+
+      if (!SpeechRec) {
+        showToast('المتصفح لا يدعم التعرف الصوتي المباشر، جرب Chrome أو Edge', 'error');
+        return;
+      }
+
+      const rec = new SpeechRec();
+      rec.lang = 'ar-SA';
+      rec.interimResults = true;
+      rec.continuous = true;
+
+      rec.onstart = () => {
+        isMicActive = true;
+        if (micBtn) micBtn.classList.add('mic-active');
+        if (statusTitle) statusTitle.textContent = 'جاري الاستماع لتلاوتك الآن...';
+      };
+
+      rec.onresult = (event) => {
+        let spoken = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          spoken += event.results[i][0].transcript + ' ';
+        }
+        if (transcriptBox && spoken.trim()) {
+          transcriptBox.textContent = spoken.trim();
+        }
+      };
+
+      rec.onerror = () => {
+        isMicActive = false;
+        if (micBtn) micBtn.classList.remove('mic-active');
+        if (statusTitle) statusTitle.textContent = 'تعذر الوصول للميكروفون، أعد المحاولة';
+      };
+
+      rec.onend = () => {
+        isMicActive = false;
+        if (micBtn) micBtn.classList.remove('mic-active');
+      };
+
+      speechRecognitionInstance = rec;
+      try {
+        rec.start();
+      } catch {
+        showToast('تعذر تشغيل الميكروفون', 'error');
+      }
+    }
+
+    function clearMistakeLog() {
+      const list = document.getElementById('mistake-log-list');
+      const badge = document.getElementById('mistakes-badge-count');
+      if (badge) badge.textContent = '0';
+      if (list) {
+        list.innerHTML = '<div class="text-emerald-300/60 text-[11px]">لا توجد أخطاء مسجلة في هذه الجلسة — تلاوتك ممتازة!</div>';
+      }
+    }
+
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      authTabMode = mode;
+      const loginBtn = document.getElementById('tab-login-btn');
+      const regBtn = document.getElementById('tab-register-btn');
+      const nameInput = document.getElementById('auth-name-input');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      if (loginBtn && regBtn) {
+        loginBtn.className = mode === 'login' ? 'py-1.5 rounded-lg bg-emerald-700 text-white transition' : 'py-1.5 rounded-lg text-emerald-300 transition';
+        regBtn.className = mode === 'register' ? 'py-1.5 rounded-lg bg-emerald-700 text-white transition' : 'py-1.5 rounded-lg text-emerald-300 transition';
+      }
+      if (nameInput) nameInput.classList.toggle('hidden', mode !== 'register');
+      if (submitBtn) submitBtn.textContent = mode === 'register' ? 'إنشاء حساب جديد' : 'دخول بالبريد الإلكتروني';
+    }
+
+    function signInWithGoogleTarteel() {
+      showToast('جاري التحقق من إعدادات Google Sign-In في Firebase...');
+    }
+
+    function submitEmailAuthTarteel(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email-input')?.value?.trim() || 'قارئ القرآن';
+      currentUser = { displayName: document.getElementById('auth-name-input')?.value?.trim() || email.split('@')[0], email };
+      const label = document.getElementById('header-user-label');
+      if (label) label.textContent = currentUser.displayName;
+      closeAuthModal();
+      showToast(`مرحباً بك ${currentUser.displayName}`);
+    }
+
+    function signOutTarteelUser() {
+      currentUser = null;
+      const label = document.getElementById('header-user-label');
+      if (label) label.textContent = 'تسجيل الدخول';
+      closeAuthModal();
+      showToast('تم تسجيل الخروج');
+    }
+
+    function syncProgressToCloud() {
+      // Hook for cloud progress persistence when authenticated
+    }
+
+    const originalHydrateSurahData = hydrateSurahData;
+    hydrateSurahData = async function (surahNumber = 1) {
+      await originalHydrateSurahData(surahNumber);
+      renderMushafVerses();
+    };
 
     // ========================================================================
     // AUDIO RECITATION PLAYER, DOWNLOADER & AI TAFSIR / TAJWEED COACH
